@@ -1,0 +1,715 @@
+# Copyright (C) 2026 CognitoLab
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sitekeel – Activity Log & Audit Log with Plain-Language Timeline 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sitekeel\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-10T21:59:31+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.7.1\n"
+"X-Domain: sitekeel\n"
+
+#. Plugin Name of the plugin
+msgid "Sitekeel – Activity Log & Audit Log with Plain-Language Timeline"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://cognitolab.net/products/sitekeel"
+msgstr ""
+
+#. Description of the plugin
+msgid "A plain-language timeline of what changed on your site: plugins, theme, pages, WooCommerce products and prices, promo bars and banners."
+msgstr ""
+
+#. Author of the plugin
+msgid "CognitoLab"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://cognitolab.net"
+msgstr ""
+
+#: includes/admin-page.php:17
+#: includes/admin-page.php:18
+#: includes/admin-page.php:68
+msgid "Sitekeel"
+msgstr ""
+
+#: includes/admin-page.php:58
+#: sitekeel.php:46
+msgid "Timeline"
+msgstr ""
+
+#: includes/admin-page.php:59
+msgid "Portfolio"
+msgstr ""
+
+#: includes/admin-page.php:60
+msgid "Settings"
+msgstr ""
+
+#: includes/admin-page.php:94
+msgid "The change journal is not loaded yet. Reload the page."
+msgstr ""
+
+#: includes/admin-page.php:111
+msgid "What changed on this site: WordPress, WooCommerce and CognitoLab plugins. No visitor data is stored."
+msgstr ""
+
+#: includes/admin-page.php:114
+msgid "All changes are kept."
+msgstr ""
+
+#. translators: %d: number of days changes are kept.
+#: includes/admin-page.php:117
+msgid "Changes are kept for %d day."
+msgid_plural "Changes are kept for %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin-page.php:121
+msgid "Change"
+msgstr ""
+
+#: includes/admin-page.php:128
+#: includes/admin-page.php:168
+msgid "Source"
+msgstr ""
+
+#: includes/admin-page.php:130
+msgid "All"
+msgstr ""
+
+#: includes/admin-page.php:137
+msgid "Period"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/admin-page.php:141
+msgid "All time"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/admin-page.php:141
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin-page.php:145
+msgid "Important changes only"
+msgstr ""
+
+#: includes/admin-page.php:146
+msgid "Filter"
+msgstr ""
+
+#: includes/admin-page.php:158
+msgid "No changes recorded for this period yet."
+msgstr ""
+
+#: includes/admin-page.php:167
+msgid "When"
+msgstr ""
+
+#: includes/admin-page.php:169
+msgid "What changed"
+msgstr ""
+
+#: includes/admin-page.php:170
+msgid "By"
+msgstr ""
+
+#: includes/admin-page.php:189
+msgid "System"
+msgstr ""
+
+#: includes/admin-page.php:197
+msgid "Newer"
+msgstr ""
+
+#: includes/admin-page.php:200
+msgid "Older"
+msgstr ""
+
+#: includes/admin-page.php:295
+msgid "Free"
+msgstr ""
+
+#: includes/admin-page.php:296
+msgid "Free + Pro"
+msgstr ""
+
+#: includes/admin-page.php:297
+msgid "Pro"
+msgstr ""
+
+#: includes/admin-page.php:300
+msgid "Seen automatically"
+msgstr ""
+
+#: includes/admin-page.php:301
+msgid "Needs plugin update"
+msgstr ""
+
+#: includes/admin-page.php:304
+msgid "CognitoLab plugins on this site. Each one works on its own; together they share one change timeline."
+msgstr ""
+
+#. translators: 1: journal library version, 2: event contract version.
+#: includes/admin-page.php:308
+msgid "Change journal %1$s, event contract v%2$d."
+msgstr ""
+
+#: includes/admin-page.php:315
+msgid "Plugin"
+msgstr ""
+
+#: includes/admin-page.php:316
+msgid "Status"
+msgstr ""
+
+#: includes/admin-page.php:317
+msgid "Edition"
+msgstr ""
+
+#: includes/admin-page.php:318
+msgid "In the timeline"
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/admin-page.php:329
+msgid "Active, %s"
+msgstr ""
+
+#: includes/admin-page.php:331
+msgid "Installed, inactive"
+msgstr ""
+
+#: includes/admin-page.php:333
+msgid "Not installed"
+msgstr ""
+
+#: includes/ai-status.php:36
+msgid "Ready: an AI connector is set up under Settings > Connectors. Fettle, IntelliDesc and Filigrane Pro can use it without their own API keys."
+msgstr ""
+
+#: includes/ai-status.php:37
+msgid "Available, but no AI connector is set up yet. Add one under Settings > Connectors to let CognitoLab plugins share it."
+msgstr ""
+
+#: includes/ai-status.php:38
+msgid "Not available on this site (WordPress 7.0 or later with AI enabled is needed). Plugins that use AI fall back to their own API key settings."
+msgstr ""
+
+#: includes/ai-status.php:41
+msgid "WordPress AI"
+msgstr ""
+
+#: includes/dashboard.php:17
+msgid "Recent site changes"
+msgstr ""
+
+#: includes/dashboard.php:29
+msgid "No changes recorded yet."
+msgstr ""
+
+#: includes/dashboard.php:39
+msgid "Important:"
+msgstr ""
+
+#: includes/dashboard.php:44
+msgid "Open the full timeline"
+msgstr ""
+
+#. translators: %s: plugin file.
+#: includes/describe.php:39
+msgid "Plugin activated: %s"
+msgstr ""
+
+#. translators: %s: plugin file.
+#: includes/describe.php:42
+msgid "Plugin deactivated: %s"
+msgstr ""
+
+#. translators: %s: plugin file.
+#: includes/describe.php:45
+msgid "Plugin updated: %s"
+msgstr ""
+
+#. translators: %s: theme slug.
+#: includes/describe.php:48
+msgid "Theme updated: %s"
+msgstr ""
+
+#. translators: 1: old theme, 2: new theme.
+#: includes/describe.php:51
+msgid "Theme switched from \"%1$s\" to \"%2$s\""
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/describe.php:54
+msgid "WordPress updated to %s"
+msgstr ""
+
+#. translators: %s: page title.
+#: includes/describe.php:57
+msgid "Page published: \"%s\""
+msgstr ""
+
+#. translators: %s: page title.
+#: includes/describe.php:60
+msgid "Page taken offline: \"%s\""
+msgstr ""
+
+#. translators: 1: old permalink structure, 2: new permalink structure.
+#: includes/describe.php:63
+msgid "Permalink structure changed: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: old address, 2: new address.
+#: includes/describe.php:66
+msgid "Site address changed: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: old address, 2: new address.
+#: includes/describe.php:66
+msgid "WordPress address changed: %1$s → %2$s"
+msgstr ""
+
+#: includes/describe.php:68
+msgid "Anyone can now register an account"
+msgstr ""
+
+#: includes/describe.php:68
+msgid "Account registration closed"
+msgstr ""
+
+#. translators: 1: old role, 2: new role.
+#: includes/describe.php:71
+msgid "Default role for new users changed: %1$s → %2$s"
+msgstr ""
+
+#. translators: %s: user ID like #12.
+#: includes/describe.php:74
+msgid "New administrator: user %s"
+msgstr ""
+
+#. translators: 1: user ID like #12, 2: old roles, 3: new role.
+#: includes/describe.php:77
+msgid "Role of user %1$s changed: %2$s → %3$s"
+msgstr ""
+
+#. translators: %s: menu name.
+#: includes/describe.php:80
+msgid "Menu created: \"%s\""
+msgstr ""
+
+#. translators: %s: menu name.
+#: includes/describe.php:83
+msgid "Menu changed: \"%s\""
+msgstr ""
+
+#. translators: %s: menu name.
+#: includes/describe.php:86
+msgid "Menu deleted: \"%s\""
+msgstr ""
+
+#. translators: %s: navigation menu name.
+#: includes/describe.php:89
+msgid "Navigation changed: \"%s\""
+msgstr ""
+
+#. translators: %s: template part name, e.g. Header.
+#: includes/describe.php:92
+msgid "Template part changed: \"%s\""
+msgstr ""
+
+#. translators: %s: template name.
+#: includes/describe.php:95
+msgid "Template changed: \"%s\""
+msgstr ""
+
+#. translators: %s: template or template part name.
+#: includes/describe.php:98
+msgid "Template returned to the theme's version: \"%s\""
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/describe.php:102
+msgid "Product published: \"%s\""
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/describe.php:105
+msgid "Product taken offline: \"%s\""
+msgstr ""
+
+#. translators: 1: product name, 2: old price, 3: new price.
+#: includes/describe.php:108
+msgid "Price of \"%1$s\" changed: %2$s → %3$s"
+msgstr ""
+
+#. translators: 1: product name, 2: old sale price, 3: new sale price.
+#: includes/describe.php:111
+msgid "Sale price of \"%1$s\" changed: %2$s → %3$s"
+msgstr ""
+
+#. translators: 1: product name, 2: old status, 3: new status.
+#: includes/describe.php:114
+msgid "Stock status of \"%1$s\": %2$s → %3$s"
+msgstr ""
+
+#. translators: %s: coupon code.
+#: includes/describe.php:118
+msgid "Coupon published: \"%s\""
+msgstr ""
+
+#. translators: %s: coupon code.
+#: includes/describe.php:121
+msgid "Coupon taken offline: \"%s\""
+msgstr ""
+
+#. translators: %s: coupon code.
+#: includes/describe.php:124
+msgid "Coupon expired: \"%s\""
+msgstr ""
+
+#. translators: %s: shipping zone name.
+#: includes/describe.php:127
+msgid "Shipping zone saved: \"%s\""
+msgstr ""
+
+#. translators: %s: shipping zone ID like #3.
+#: includes/describe.php:130
+msgid "Shipping zone %s deleted"
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name.
+#: includes/describe.php:133
+msgid "Shipping method %1$s added to \"%2$s\""
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name.
+#: includes/describe.php:136
+msgid "Shipping method %1$s removed from \"%2$s\""
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name.
+#: includes/describe.php:139
+msgid "Shipping method %1$s switched on in \"%2$s\""
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name.
+#: includes/describe.php:142
+msgid "Shipping method %1$s switched off in \"%2$s\""
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name, 3: list of setting names.
+#: includes/describe.php:145
+msgid "Shipping method %1$s in \"%2$s\" changed (%3$s)"
+msgstr ""
+
+#. translators: %s: payment method name.
+#: includes/describe.php:148
+msgid "Payment method switched on: %s"
+msgstr ""
+
+#. translators: %s: payment method name.
+#: includes/describe.php:151
+msgid "Payment method switched off: %s"
+msgstr ""
+
+#: includes/describe.php:153
+msgid "Taxes switched on"
+msgstr ""
+
+#: includes/describe.php:153
+msgid "Taxes switched off"
+msgstr ""
+
+#: includes/describe.php:155
+msgid "Prices are now entered including tax"
+msgstr ""
+
+#: includes/describe.php:155
+msgid "Prices are now entered excluding tax"
+msgstr ""
+
+#. translators: %s: tax rate, e.g. DE 19% "VAT".
+#: includes/describe.php:163
+msgid "Tax rate added: %s"
+msgstr ""
+
+#. translators: %s: tax rate ID like #4.
+#: includes/describe.php:167
+msgid "Tax rate deleted: %s"
+msgstr ""
+
+#. translators: %s: tax rate, e.g. DE 19% "VAT".
+#: includes/describe.php:170
+msgid "Tax rate changed: %s"
+msgstr ""
+
+#. translators: %s: bar title.
+#: includes/describe.php:174
+msgid "Heralda bar turned on: \"%s\""
+msgstr ""
+
+#. translators: %s: bar title.
+#: includes/describe.php:177
+msgid "Heralda bar turned off: \"%s\""
+msgstr ""
+
+#. translators: %s: bar title.
+#: includes/describe.php:180
+msgid "Heralda bar schedule changed: \"%s\""
+msgstr ""
+
+#. translators: %s: bar title.
+#: includes/describe.php:183
+msgid "Heralda bar pages changed: \"%s\""
+msgstr ""
+
+#. translators: %s: bar title.
+#: includes/describe.php:186
+msgid "Heralda bar button changed: \"%s\""
+msgstr ""
+
+#. translators: 1: block name, 2: page title.
+#: includes/describe.php:190
+msgid "ProofBlocks %1$s added on \"%2$s\""
+msgstr ""
+
+#. translators: 1: block name, 2: page title.
+#: includes/describe.php:193
+msgid "ProofBlocks %1$s removed from \"%2$s\""
+msgstr ""
+
+#. translators: %s: list of other setting names.
+#: includes/describe.php:200
+msgid "Watermarks switched on"
+msgstr ""
+
+#. translators: %s: list of other setting names.
+#: includes/describe.php:200
+msgid "Watermarks switched on (also changed: %s)"
+msgstr ""
+
+#. translators: %s: list of other setting names.
+#: includes/describe.php:204
+msgid "Watermarks switched off"
+msgstr ""
+
+#. translators: %s: list of other setting names.
+#: includes/describe.php:204
+msgid "Watermarks switched off (also changed: %s)"
+msgstr ""
+
+#. translators: %s: list of setting names.
+#: includes/describe.php:207
+msgid "Watermark settings changed (%s)"
+msgstr ""
+
+#. translators: %s: note text written by a store manager.
+#: includes/describe.php:211
+msgid "Note: %s"
+msgstr ""
+
+#. translators: 1: ability name, 2: object.
+#: includes/describe.php:215
+msgid "AI agent change via %1$s on %2$s"
+msgstr ""
+
+#. translators: 1: ability name, 2: object.
+#: includes/describe.php:219
+msgid "AI agent asked to run %1$s on %2$s (waiting for approval)"
+msgstr ""
+
+#. translators: 1: ability name, 2: object.
+#: includes/describe.php:223
+msgid "AI agent request rejected: %1$s on %2$s"
+msgstr ""
+
+#. translators: 1: ability name, 2: object.
+#: includes/describe.php:227
+msgid "Approved AI agent request failed to run: %1$s on %2$s"
+msgstr ""
+
+#. translators: 1: source, 2: event name.
+#: includes/describe.php:231
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/describe.php:248
+msgid "Banner"
+msgstr ""
+
+#: includes/describe.php:249
+msgid "Counter"
+msgstr ""
+
+#: includes/describe.php:250
+msgid "Pricing Table"
+msgstr ""
+
+#: includes/importance.php:18
+msgid "A plugin was deactivated"
+msgstr ""
+
+#: includes/importance.php:19
+msgid "The theme was switched"
+msgstr ""
+
+#: includes/importance.php:20
+msgid "WordPress was updated"
+msgstr ""
+
+#: includes/importance.php:21
+msgid "A page was taken offline"
+msgstr ""
+
+#: includes/importance.php:22
+msgid "The site address changed"
+msgstr ""
+
+#: includes/importance.php:23
+msgid "The permalink structure changed"
+msgstr ""
+
+#: includes/importance.php:24
+msgid "A new administrator was added"
+msgstr ""
+
+#: includes/importance.php:25
+msgid "Account registration was opened or closed"
+msgstr ""
+
+#: includes/importance.php:26
+msgid "The default role for new users changed"
+msgstr ""
+
+#: includes/importance.php:27
+msgid "A product was taken offline"
+msgstr ""
+
+#: includes/importance.php:28
+msgid "A product's stock status changed"
+msgstr ""
+
+#: includes/importance.php:29
+msgid "A price changed"
+msgstr ""
+
+#: includes/importance.php:30
+msgid "A payment method was switched off"
+msgstr ""
+
+#: includes/importance.php:31
+msgid "Taxes were switched on or off"
+msgstr ""
+
+#: includes/importance.php:32
+msgid "A coupon expired"
+msgstr ""
+
+#: includes/importance.php:33
+msgid "A shipping zone was deleted"
+msgstr ""
+
+#: includes/importance.php:34
+msgid "A shipping method was removed"
+msgstr ""
+
+#: includes/importance.php:35
+msgid "A shipping method was switched off"
+msgstr ""
+
+#: includes/importance.php:36
+msgid "A Heralda bar was turned off"
+msgstr ""
+
+#: includes/importance.php:37
+msgid "A ProofBlocks block was removed from a live page"
+msgstr ""
+
+#: includes/importance.php:38
+msgid "An AI agent changed something"
+msgstr ""
+
+#: includes/portfolio.php:25
+msgid "Bars turned on/off, schedule, pages and button changes."
+msgstr ""
+
+#: includes/portfolio.php:33
+msgid "Banners, counters and pricing tables added to or removed from live pages."
+msgstr ""
+
+#: includes/portfolio.php:41
+msgid "Watermark settings changes."
+msgstr ""
+
+#: includes/portfolio.php:49
+msgid "Changes made by AI agents through store abilities."
+msgstr ""
+
+#: includes/portfolio.php:57
+msgid "Shares the same change timeline; its sales dashboard shows these changes next to the numbers."
+msgstr ""
+
+#: includes/portfolio.php:65
+msgid "Accessibility scans and regressions, once Fettle reports them."
+msgstr ""
+
+#: includes/portfolio.php:73
+msgid "AI-generated product descriptions, once IntelliDesc reports them."
+msgstr ""
+
+#: includes/settings.php:47
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/settings.php:69
+msgid "30 days"
+msgstr ""
+
+#: includes/settings.php:70
+msgid "90 days"
+msgstr ""
+
+#: includes/settings.php:71
+msgid "6 months"
+msgstr ""
+
+#: includes/settings.php:72
+msgid "1 year"
+msgstr ""
+
+#: includes/settings.php:73
+msgid "2 years"
+msgstr ""
+
+#: includes/settings.php:74
+msgid "Keep everything"
+msgstr ""
+
+#: includes/settings.php:79
+msgid "Settings saved."
+msgstr ""
+
+#: includes/settings.php:87
+msgid "Keep changes for"
+msgstr ""
+
+#: includes/settings.php:94
+msgid "Changes older than this are removed once a day. Each change is a small database row, so even \"Keep everything\" stays light on most sites."
+msgstr ""
+
+#: includes/settings.php:98
+msgid "Save"
+msgstr ""

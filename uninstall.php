@@ -29,6 +29,7 @@ function skeel_uninstall_site() {
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}cljournal_events" );
 	delete_option( 'cljournal_consumers' );
 	delete_option( 'cljournal_db_version' );
+	delete_option( 'cljournal_coupons_checked' );
 	wp_clear_scheduled_hook( 'cljournal_prune' );
 }
 

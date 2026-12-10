@@ -3,7 +3,7 @@
  * Plugin Name:       Sitekeel – Activity Log & Audit Log with Plain-Language Timeline
  * Plugin URI:        https://cognitolab.net/products/sitekeel
  * Description:       A plain-language timeline of what changed on your site: plugins, theme, pages, WooCommerce products and prices, promo bars and banners.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            CognitoLab
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SKEEL_VERSION', '1.0.0' );
+define( 'SKEEL_VERSION', '1.1.0' );
 define( 'SKEEL_PLUGIN_FILE', __FILE__ );
 define( 'SKEEL_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SKEEL_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

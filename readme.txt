@@ -2,22 +2,25 @@
 Contributors: lukystile
 Tags: activity log, audit log, change log, woocommerce, timeline
 Requires at least: 6.3
-Tested up to: 7.1
-Stable tag: 1.0.0
+Tested up to: 7.2
+Stable tag: 1.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Activity log for WordPress and WooCommerce: a plain-language timeline of plugin, theme, page, product, price and stock changes, and who made them.
+Activity log for WordPress and WooCommerce: a plain-language timeline of plugin, theme, settings, product, price, shipping and payment changes.
 
 == Description ==
 
 When something on a site suddenly looks different, sells less or breaks, the first question is always "what changed?". **Sitekeel** is an activity log and change log for WordPress and WooCommerce that answers it with one readable timeline:
 
 * **WordPress:** plugins activated, deactivated or updated, theme switched or updated, WordPress updated, pages published or taken offline.
+* **Site settings and people:** site address, permalink structure, open registration and the default role for new users; a new administrator, and role changes of existing users (by user ID only).
+* **Menus and site design:** menus created, changed or deleted; navigation, templates and template parts such as the header edited in the site editor, or returned to the theme's version.
 * **WooCommerce:** products published or taken offline, price, sale price and stock status changes.
+* **WooCommerce shop setup:** shipping zones and methods added, removed, switched on or off or changed; payment methods switched on or off; taxes switched on or off, tax rates added, changed or deleted; coupons published, taken offline or expired.
 * **Promotions and more, when those plugins are active:** Heralda bars turned on or off, rescheduled or retargeted; ProofBlocks banners, counters and pricing tables added to or removed from live pages; Filigrane setting changes; changes AI agents made through Tillkeeper.
-* **Important changes stand out.** Filter the timeline to the changes that can take a promotion, a product or the whole shop offline, and see them marked on the dashboard widget.
+* **Important changes stand out.** Filter the timeline to the changes that can take a promotion, a product or the whole shop offline - including a payment method switched off, a shipping method removed, a new administrator or a changed site address - and see them marked on the dashboard widget.
 * **Who did it.** Every change shows the user who made it, or "System" for automatic updates.
 * **Your history, as long as you want it.** Keep changes for 30 days, 90 days, 6 months, 1 year, 2 years, or keep everything.
 * **Portfolio screen.** See which CognitoLab plugins are active, what the timeline can see from each, and whether the WordPress AI Client is ready for plugins that use AI.
@@ -26,11 +29,11 @@ Nothing needs setting up: activate the plugin and the timeline starts filling in
 
 = Private and light =
 
-The timeline stores IDs, types and before/after values of settings only - never customer names, emails, addresses or order contents. Changes are collected in memory and written once at the end of the request, in a single query. Changes are kept for 90 days by default; choose another period under **Sitekeel > Settings**.
+The timeline stores IDs, types and before/after values of settings only - never customer names, emails, addresses or order contents. A new administrator or a role change is stored by user ID, without a name or email address. Payment method settings are never stored, only whether the method was switched on or off. Changes are collected in memory and written once at the end of the request, in a single query. Changes are kept for 90 days by default; choose another period under **Sitekeel > Settings**.
 
 = Sitekeel Pro =
 
-[Sitekeel Pro](https://cognitolab.net/products/sitekeel) is a separate add-on that exports any filtered view as CSV and emails you when an important change happens.
+[Sitekeel Pro](https://cognitolab.net/products/sitekeel) is a separate add-on that exports any filtered view as CSV and tells you when an important change happens, by email, Slack, Microsoft Teams or webhook, with a daily digest of everything that changed.
 
 = For developers =
 
@@ -55,6 +58,14 @@ This plugin does not connect to any external service. Everything is recorded and
 
 Activate Sitekeel and open **Sitekeel** in the admin menu. From then on, plugin, theme and page changes and WooCommerce product, price and stock changes appear in the timeline with the user who made it, or "System" for automatic updates. The latest changes are also on the **Recent site changes** dashboard widget.
 
+= Does it see shipping, payment and tax changes in WooCommerce? =
+
+Yes. Shipping zones and methods, payment methods switched on or off, store-wide tax switches, tax rates and coupons all appear in the timeline. A coupon that expires on its own is added once a day, at the time it expired.
+
+= A setting was changed and changed back. Why is it not in the timeline? =
+
+When something is changed and set back within the same save, nothing changed in the end, so nothing is recorded.
+
 = Does it record changes made before it was installed? =
 
 No. The timeline starts when the plugin is activated.
@@ -78,6 +89,17 @@ The timeline is shared with other CognitoLab plugins that use it, such as StoreW
 3. The Recent site changes dashboard widget.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: site settings in the timeline: site address, permalink structure, account registration and the default role for new users.
+* New: a new administrator, and role changes of existing users (stored by user ID only).
+* New: menus created, changed or deleted; navigation, templates and template parts edited in the site editor, or returned to the theme's version.
+* New: WooCommerce shipping zones and methods, payment methods switched on or off, taxes and tax rates, coupons published, taken offline or expired.
+* New: more important changes: site address, permalinks, new administrator, registration, default role, payment method switched off, taxes switched on or off, coupon expired, shipping zone deleted, shipping method removed or switched off.
+* New: notes and Tillkeeper approval events from other CognitoLab plugins are described in plain language.
+* Fix: several plugins activated or updated in one bulk action are now each recorded, not only the last one.
+* Changes made and undone within the same save are no longer recorded.
+* Edit links in the timeline for coupons, users and menus.
 
 = 1.0.0 =
 * First public release.

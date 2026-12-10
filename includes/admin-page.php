@@ -272,7 +272,16 @@ function skeel_timeline_query_args( array $filters, $limit, $offset = 0 ) {
  */
 function skeel_object_edit_link( array $row ) {
 	$id = (int) $row['object_id'];
-	if ( ! $id || ! in_array( $row['object_type'], array( 'product', 'page', 'bar' ), true ) || ! current_user_can( 'edit_post', $id ) ) {
+	if ( ! $id ) {
+		return '';
+	}
+	if ( 'user' === $row['object_type'] ) {
+		return current_user_can( 'edit_user', $id ) && get_userdata( $id ) ? (string) get_edit_user_link( $id ) : '';
+	}
+	if ( 'menu' === $row['object_type'] ) {
+		return current_user_can( 'edit_theme_options' ) && wp_get_nav_menu_object( $id ) ? admin_url( 'nav-menus.php?action=edit&menu=' . $id ) : '';
+	}
+	if ( ! in_array( $row['object_type'], array( 'product', 'page', 'bar', 'coupon' ), true ) || ! current_user_can( 'edit_post', $id ) ) {
 		return '';
 	}
 	return (string) get_edit_post_link( $id, 'raw' );
