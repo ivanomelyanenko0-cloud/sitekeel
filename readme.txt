@@ -14,6 +14,8 @@ Activity log for WordPress and WooCommerce: a plain-language timeline of plugin,
 
 When something on a site suddenly looks different, sells less or breaks, the first question is always "what changed?". **Sitekeel** is an activity log and change log for WordPress and WooCommerce that answers it with one readable timeline:
 
+**[Try the live demo](https://founder.cognitolab.net/sitekeel-demo/index.html)**: a real WordPress site in your browser, with a timeline of sample changes already filled in. No install needed.
+
 * **WordPress:** plugins activated, deactivated or updated, theme switched or updated, WordPress updated, pages published or taken offline.
 * **Site settings and people:** site address, permalink structure, open registration and the default role for new users; a new administrator, and role changes of existing users (by user ID only).
 * **Menus and site design:** menus created, changed or deleted; navigation, templates and template parts such as the header edited in the site editor, or returned to the theme's version.
@@ -98,6 +100,8 @@ The timeline is shared with other CognitoLab plugins that use it, such as StoreW
 1. The timeline, with important changes marked.
 2. The Portfolio screen: which plugins the timeline sees, and the WordPress AI status.
 3. The Recent site changes dashboard widget.
+4. "History of changes" on a product: every price change, who made it, and your notes.
+5. Searching the timeline, and adding a note.
 
 == Changelog ==
 

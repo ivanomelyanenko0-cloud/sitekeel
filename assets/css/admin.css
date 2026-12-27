@@ -75,7 +75,7 @@
 .skeel-history li { margin: 0; padding: 6px 0; border-bottom: 1px solid #f0f0f1; }
 .skeel-history li strong { font-weight: 400; }
 .skeel-history li.skeel-important strong { color: #b32d2e; }
-.skeel-history-when { display: inline-block; min-width: 170px; color: #646970; }
+.skeel-history-when { display: inline-block; min-width: 180px; margin-right: 8px; color: #646970; }
 .skeel-history-who { color: #646970; margin: 0 8px; }
 .skeel-history-note { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .skeel-history-note input { flex: 1 1 240px; max-width: 420px; }
