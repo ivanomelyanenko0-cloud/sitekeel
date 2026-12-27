@@ -3,7 +3,7 @@ Contributors: lukystile
 Tags: activity log, audit log, change log, woocommerce, timeline
 Requires at least: 6.3
 Tested up to: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,6 +21,9 @@ When something on a site suddenly looks different, sells less or breaks, the fir
 * **WooCommerce shop setup:** shipping zones and methods added, removed, switched on or off or changed; payment methods switched on or off; taxes switched on or off, tax rates added, changed or deleted; coupons published, taken offline or expired.
 * **Promotions and more, when those plugins are active:** Heralda bars turned on or off, rescheduled or retargeted; ProofBlocks banners, counters and pricing tables added to or removed from live pages; Filigrane setting changes; changes AI agents made through Tillkeeper.
 * **Important changes stand out.** Filter the timeline to the changes that can take a promotion, a product or the whole shop offline - including a payment method switched off, a shipping method removed, a new administrator or a changed site address - and see them marked on the dashboard widget.
+* **History of changes on every product, page, Heralda bar and coupon.** A box on the edit screen shows the latest changes to that one item - each price, each time it went offline - and who made them.
+* **Search.** Find changes by the words you see: a product name, "price", a plugin, a value. Narrow the timeline to products, pages, menus, payment methods or one single item.
+* **Notes.** Write down what the site can't see by itself, such as "moved to a new host" or "supplier raised the price", for the whole site or on one product or page. StoreWhy shows the same notes next to your sales.
 * **Who did it.** Every change shows the user who made it, or "System" for automatic updates.
 * **Your history, as long as you want it.** Keep changes for 30 days, 90 days, 6 months, 1 year, 2 years, or keep everything.
 * **Portfolio screen.** See which CognitoLab plugins are active, what the timeline can see from each, and whether the WordPress AI Client is ready for plugins that use AI.
@@ -58,6 +61,14 @@ This plugin does not connect to any external service. Everything is recorded and
 
 Activate Sitekeel and open **Sitekeel** in the admin menu. From then on, plugin, theme and page changes and WooCommerce product, price and stock changes appear in the timeline with the user who made it, or "System" for automatic updates. The latest changes are also on the **Recent site changes** dashboard widget.
 
+= How do I see the history of one product or page? =
+
+Open it for editing and look for the **History of changes** box below the editor. It shows the latest ten changes; the link under it opens all of them in the timeline. Administrators and shop managers see the box; developers can change that with the `skeel_can_see_history` filter.
+
+= Are notes deleted with old changes? =
+
+No. Notes stay until you delete them. Please don't put customer details in notes.
+
 = Does it see shipping, payment and tax changes in WooCommerce? =
 
 Yes. Shipping zones and methods, payment methods switched on or off, store-wide tax switches, tax rates and coupons all appear in the timeline. A coupon that expires on its own is added once a day, at the time it expired.
@@ -89,6 +100,14 @@ The timeline is shared with other CognitoLab plugins that use it, such as StoreW
 3. The Recent site changes dashboard widget.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: "History of changes" box on the edit screen of products, pages, Heralda bars and coupons, with a field for a note.
+* New: search in the timeline by product, page or plugin name, kind of change or value.
+* New: filter the timeline by kind of item, or open the full history of one item.
+* New: notes on the timeline, for the whole site or for one item, shared with StoreWhy.
+* Fix: on a multisite network, a change made to another site in the same request (such as creating a site) was recorded on the wrong site. It is now recorded on the site it belongs to.
+* Changed: the timeline table scrolls inside the page on phones.
 
 = 1.1.0 =
 * New: site settings in the timeline: site address, permalink structure, account registration and the default role for new users.

@@ -121,7 +121,28 @@ function skeel_render_timeline_tab() {
 		<a href="<?php echo esc_url( add_query_arg( array( 'page' => 'sitekeel', 'tab' => 'settings' ), admin_url( 'admin.php' ) ) ); ?>"><?php esc_html_e( 'Change', 'sitekeel' ); ?></a>
 	</p>
 
+	<?php skeel_render_note_form(); ?>
+
+	<?php if ( $filters['object_id'] ) : ?>
+		<p class="skeel-object">
+			<?php
+			$object_title = in_array( $filters['object_type'], skeel_post_object_types(), true ) ? get_the_title( $filters['object_id'] ) : '';
+			/* translators: %s: name of a product, page or bar. */
+			echo esc_html( sprintf( __( 'Changes to "%s" only.', 'sitekeel' ), '' !== $object_title ? $object_title : '#' . $filters['object_id'] ) );
+			?>
+			<a href="<?php echo esc_url( add_query_arg( array( 'page' => 'sitekeel' ), admin_url( 'admin.php' ) ) ); ?>"><?php esc_html_e( 'Show everything', 'sitekeel' ); ?></a>
+		</p>
+	<?php endif; ?>
+
 	<form method="get" class="skeel-filters">
+		<?php if ( $filters['object_id'] ) : ?>
+			<input type="hidden" name="object_type" value="<?php echo esc_attr( $filters['object_type'] ); ?>" />
+			<input type="hidden" name="object_id" value="<?php echo esc_attr( (string) $filters['object_id'] ); ?>" />
+		<?php endif; ?>
+		<label>
+			<?php esc_html_e( 'Search', 'sitekeel' ); ?>
+			<input type="search" name="search" value="<?php echo esc_attr( $filters['search'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. price mug', 'sitekeel' ); ?>" />
+		</label>
 		<input type="hidden" name="page" value="sitekeel" />
 		<input type="hidden" name="tab" value="timeline" />
 		<label>
@@ -133,6 +154,17 @@ function skeel_render_timeline_tab() {
 				<?php endforeach; ?>
 			</select>
 		</label>
+		<?php if ( ! $filters['object_id'] ) : ?>
+			<label>
+				<?php esc_html_e( 'What', 'sitekeel' ); ?>
+				<select name="object_type">
+					<option value=""><?php esc_html_e( 'Everything', 'sitekeel' ); ?></option>
+					<?php foreach ( skeel_object_type_labels() as $type => $label ) : ?>
+						<option value="<?php echo esc_attr( $type ); ?>" <?php selected( $filters['object_type'], $type ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+		<?php endif; ?>
 		<label>
 			<?php esc_html_e( 'Period', 'sitekeel' ); ?>
 			<select name="days">
@@ -149,13 +181,13 @@ function skeel_render_timeline_tab() {
 	/**
 	 * Fires under the timeline filters, e.g. for an export button.
 	 *
-	 * @param array $filters Current filters: source, days, important.
+	 * @param array $filters Current filters: source, days, important, search, object_type, object_id.
 	 */
 	do_action( 'skeel_timeline_tools', $filters );
 	?>
 
 	<?php if ( empty( $rows ) ) : ?>
-		<p><?php esc_html_e( 'No changes recorded for this period yet.', 'sitekeel' ); ?></p>
+		<p><?php echo '' !== $filters['search'] ? esc_html__( 'No changes match the search. Every word has to match; try fewer words or a longer period.', 'sitekeel' ) : esc_html__( 'No changes recorded for this period yet.', 'sitekeel' ); ?></p>
 		<?php
 		return;
 	endif;
@@ -173,8 +205,7 @@ function skeel_render_timeline_tab() {
 		<tbody>
 			<?php foreach ( $rows as $row ) : ?>
 				<?php
-				$link  = skeel_object_edit_link( $row );
-				$actor = (int) $row['actor_id'] ? get_userdata( (int) $row['actor_id'] ) : false;
+				$link = skeel_object_edit_link( $row );
 				?>
 				<tr class="<?php echo skeel_is_important( $row ) ? 'skeel-important' : ''; ?>">
 					<td><?php echo esc_html( get_date_from_gmt( $row['occurred_at'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) ); ?></td>
@@ -185,8 +216,14 @@ function skeel_render_timeline_tab() {
 						<?php else : ?>
 							<?php echo esc_html( skeel_describe_event( $row ) ); ?>
 						<?php endif; ?>
+						<?php if ( ! $filters['object_id'] && (int) $row['object_id'] && in_array( $row['object_type'], skeel_post_object_types(), true ) ) : ?>
+							<a class="skeel-row-history" href="<?php echo esc_url( skeel_object_history_url( $row['object_type'], (int) $row['object_id'] ) ); ?>"><?php esc_html_e( 'History', 'sitekeel' ); ?><span class="screen-reader-text"> <?php echo esc_html( get_the_title( (int) $row['object_id'] ) ); ?></span></a>
+						<?php endif; ?>
+						<?php if ( 'note' === $row['source'] ) : ?>
+							<?php skeel_render_note_delete( $row ); ?>
+						<?php endif; ?>
 					</td>
-					<td><?php echo $actor ? esc_html( $actor->display_name ) : esc_html__( 'System', 'sitekeel' ); ?></td>
+					<td><?php echo esc_html( skeel_actor_name( $row ) ); ?></td>
 				</tr>
 			<?php endforeach; ?>
 		</tbody>
@@ -234,19 +271,25 @@ function skeel_timeline_periods() {
 /**
  * Timeline filters from the request (read-only view state).
  *
- * @return array{source: string, days: int, important: bool}
+ * @return array{source: string, days: int, important: bool, search: string, object_type: string, object_id: int}
  */
 function skeel_timeline_filters() {
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only filters.
 	$source    = isset( $_REQUEST['source'] ) ? sanitize_key( wp_unslash( $_REQUEST['source'] ) ) : '';
 	$days      = isset( $_REQUEST['days'] ) ? absint( $_REQUEST['days'] ) : 30;
 	$important = ! empty( $_REQUEST['important'] );
+	$search    = isset( $_REQUEST['search'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['search'] ) ) : '';
+	$type      = isset( $_REQUEST['object_type'] ) ? sanitize_key( wp_unslash( $_REQUEST['object_type'] ) ) : '';
+	$object_id = isset( $_REQUEST['object_id'] ) ? absint( $_REQUEST['object_id'] ) : 0;
 	// phpcs:enable
 
 	return array(
-		'source'    => $source,
-		'days'      => in_array( $days, skeel_timeline_periods(), true ) ? $days : 30,
-		'important' => $important,
+		'source'      => $source,
+		'days'        => in_array( $days, skeel_timeline_periods(), true ) ? $days : 30,
+		'important'   => $important,
+		'search'      => mb_substr( trim( $search ), 0, 100 ),
+		'object_type' => isset( skeel_object_type_labels()[ $type ] ) ? $type : '',
+		'object_id'   => isset( skeel_object_type_labels()[ $type ] ) ? $object_id : 0,
 	);
 }
 
@@ -258,11 +301,14 @@ function skeel_timeline_filters() {
  */
 function skeel_timeline_query_args( array $filters, $limit, $offset = 0 ) {
 	return array(
-		'after'  => $filters['days'] ? gmdate( 'Y-m-d H:i:s', time() - $filters['days'] * DAY_IN_SECONDS ) : '',
-		'source' => $filters['source'],
-		'events' => $filters['important'] ? array_keys( skeel_important_events() ) : array(),
-		'limit'  => $limit,
-		'offset' => $offset,
+		'after'       => $filters['days'] ? gmdate( 'Y-m-d H:i:s', time() - $filters['days'] * DAY_IN_SECONDS ) : '',
+		'source'      => $filters['source'],
+		'events'      => $filters['important'] ? array_keys( skeel_important_events() ) : array(),
+		'object_type' => $filters['object_type'],
+		'object_id'   => $filters['object_id'],
+		'search'      => skeel_search_words( $filters['search'] ),
+		'limit'       => $limit,
+		'offset'      => $offset,
 	);
 }
 

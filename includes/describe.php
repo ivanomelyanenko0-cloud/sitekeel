@@ -207,6 +207,10 @@ function skeel_describe_event( array $row ) {
 			return sprintf( __( 'Watermark settings changed (%s)', 'sitekeel' ), $fields );
 
 		case 'note/added':
+			if ( ! empty( $row['object_id'] ) ) {
+				/* translators: 1: product, page or bar the note is about, 2: note text. */
+				return sprintf( __( 'Note on "%1$s": %2$s', 'sitekeel' ), $title, $get( 'text' ) );
+			}
 			/* translators: %s: note text written by a store manager. */
 			return sprintf( __( 'Note: %s', 'sitekeel' ), $get( 'text' ) );
 

@@ -65,3 +65,32 @@
 
 .skeel-ai-ready { border-left-color: #00a32a; }
 .skeel-ai-no_connector { border-left-color: #dba617; }
+
+.skeel-note-box { margin: 12px 0; }
+.skeel-note-box summary { cursor: pointer; color: #2271b1; width: max-content; }
+.skeel-note-delete { display: inline; margin-left: 8px; }
+.skeel-row-history { margin-left: 8px; font-size: 12px; }
+
+.skeel-history ul { margin: 0; }
+.skeel-history li { margin: 0; padding: 6px 0; border-bottom: 1px solid #f0f0f1; }
+.skeel-history li strong { font-weight: 400; }
+.skeel-history li.skeel-important strong { color: #b32d2e; }
+.skeel-history-when { display: inline-block; min-width: 170px; color: #646970; }
+.skeel-history-who { color: #646970; margin: 0 8px; }
+.skeel-history-note { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.skeel-history-note input { flex: 1 1 240px; max-width: 420px; }
+
+@media (max-width: 782px) {
+	/* relative: keeps the screen reader texts inside the scrolling table. */
+	.skeel-timeline { display: block; overflow-x: auto; position: relative; }
+}
+
+/* Inputs may shrink on phones. */
+.skeel-filters label { min-width: 0; max-width: 100%; }
+.skeel-filters input[type="text"],
+.skeel-filters input[type="search"],
+.skeel-filters select { min-width: 0; max-width: 100%; }
+
+@media (max-width: 782px) {
+	.skeel-filters label { flex-wrap: wrap; }
+}
